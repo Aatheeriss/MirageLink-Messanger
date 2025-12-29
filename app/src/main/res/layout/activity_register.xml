@@ -8,6 +8,14 @@
     android:padding="16dp"
     tools:context=".ui.RegisterActivity">
 
+    <ImageView
+        android:id="@+id/imageViewAppLogo"
+        android:layout_width="250dp"
+        android:layout_height="250dp"
+        android:layout_marginBottom="48dp"
+        android:contentDescription="@string/app_name"
+        android:src="@mipmap/ic_launcher" />
+
     <EditText
         android:id="@+id/editTextEmail"
         android:layout_width="match_parent"

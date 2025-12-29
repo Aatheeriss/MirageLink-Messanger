@@ -42,9 +42,10 @@ public class UsersActivity extends AppCompatActivity {
     private ChatRepository chatRepository;
     private String currentUserId;
 
+    private ImageView imageViewToolbarLogo;
     private ImageView buttonProfileSettings;
     private EditText editTextSearchChat;
-    private TextView textViewToolbarTitle; // New field for toolbar title
+    private TextView textViewToolbarTitle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -57,11 +58,12 @@ public class UsersActivity extends AppCompatActivity {
             getSupportActionBar().setDisplayShowTitleEnabled(false);
         }
 
+        imageViewToolbarLogo = findViewById(R.id.imageViewToolbarLogo);
         buttonProfileSettings = findViewById(R.id.buttonProfileSettings);
         editTextSearchChat = findViewById(R.id.editTextSearchChat);
-        textViewToolbarTitle = findViewById(R.id.textViewToolbarTitle); // Find the new TextView
+        textViewToolbarTitle = findViewById(R.id.textViewToolbarTitle);
 
-        // Configure toolbar elements for UsersActivity
+        imageViewToolbarLogo.setVisibility(View.VISIBLE);
         editTextSearchChat.setVisibility(View.VISIBLE);
         textViewToolbarTitle.setVisibility(View.GONE);
 
@@ -71,33 +73,7 @@ public class UsersActivity extends AppCompatActivity {
         usersAdapter = new UsersAdapter();
         recyclerViewUsers.setAdapter(usersAdapter);
 
-        TokenStorage tokenStorage = new TokenStorage(this);
-        Retrofit retrofit = SupabaseServiceFactory.createRetrofit(tokenStorage);
-
-        ProfilesApi profilesApi = retrofit.create(ProfilesApi.class);
-        StorageApi storageApi = retrofit.create(StorageApi.class); // Initialize StorageApi
-        ChatsApi chatsApi = retrofit.create(ChatsApi.class); // Initialize ChatsApi
-        
-        currentUserId = tokenStorage.getUserId(); // Retrieve current user ID
-        if (currentUserId == null) {
-            Log.e(TAG, "Current user ID is null. Cannot initialize repositories.");
-            Toast.makeText(this, "User not logged in correctly. Please re-login.", Toast.LENGTH_LONG).show();
-            startActivity(new Intent(this, LoginActivity.class)); // Redirect to login
-            finish();
-            return;
-        }
-        profileRepository = new ProfileRepository(profilesApi, storageApi, currentUserId); // Pass StorageApi and userId
-
-        RpcApi rpcApi = retrofit.create(RpcApi.class);
-        chatRepository = new ChatRepository(rpcApi, chatsApi, currentUserId); // Pass ChatsApi to ChatRepository
-
-        loadUsers();
-        loadUserProfileForToolbar();
-
-        buttonProfileSettings.setOnClickListener(v -> {
-            startActivity(new Intent(UsersActivity.this, ProfileSettingsActivity.class));
-        });
-
+        // Set the listener BEFORE loading users
         usersAdapter.setOnItemClickListener(user -> {
             Log.d(TAG, "User clicked: " + user.username + " (ID: " + user.id + ")");
             if (currentUserId != null && !currentUserId.equals(user.id)) {
@@ -109,20 +85,43 @@ public class UsersActivity extends AppCompatActivity {
             }
         });
 
-        // TODO: Implement search chat logic for editTextSearchChat
+        TokenStorage tokenStorage = new TokenStorage(this);
+        Retrofit retrofit = SupabaseServiceFactory.createRetrofit(tokenStorage);
+
+        ProfilesApi profilesApi = retrofit.create(ProfilesApi.class);
+        StorageApi storageApi = retrofit.create(StorageApi.class);
+        ChatsApi chatsApi = retrofit.create(ChatsApi.class);
+        
+        currentUserId = tokenStorage.getUserId();
+        if (currentUserId == null) {
+            Log.e(TAG, "Current user ID is null. Cannot initialize repositories.");
+            Toast.makeText(this, "User not logged in correctly. Please re-login.", Toast.LENGTH_LONG).show();
+            startActivity(new Intent(this, LoginActivity.class));
+            finish();
+            return;
+        }
+        profileRepository = new ProfileRepository(profilesApi, storageApi, currentUserId);
+
+        RpcApi rpcApi = retrofit.create(RpcApi.class);
+        chatRepository = new ChatRepository(rpcApi, chatsApi, currentUserId);
+
+        loadUsers();
+        loadUserProfileForToolbar();
+
+        buttonProfileSettings.setOnClickListener(v -> {
+            startActivity(new Intent(UsersActivity.this, ProfileSettingsActivity.class));
+        });
     }
 
     private void loadUsers() {
-        profileRepository.getProfiles(new ProfileRepository.ProfileListCallback() { // Changed to ProfileListCallback
+        profileRepository.getProfiles(new ProfileRepository.ProfileListCallback() {
             @Override
             public void onSuccess(List<Profile> data) {
                 runOnUiThread(() -> {
-                    // Filter out the current user from the list
                     List<Profile> filteredUsers = data.stream()
                             .filter(profile -> !profile.id.equals(currentUserId))
                             .collect(Collectors.toList());
                     usersAdapter.setUsers(filteredUsers);
-                    // Toast.makeText(UsersActivity.this, "Users loaded successfully", Toast.LENGTH_SHORT).show(); // Removed for cleaner UI
                 });
             }
 

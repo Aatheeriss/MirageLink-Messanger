@@ -1,5 +1,6 @@
 package denys.sazonenko.miragelinkmessager.ui;
 
+import android.util.Log; // Import Log
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,6 +17,7 @@ import denys.sazonenko.miragelinkmessager.model.Profile;
 
 public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHolder> {
 
+    private static final String TAG = "UsersAdapter"; // Add TAG
     private List<Profile> users = new ArrayList<>();
     private OnItemClickListener listener;
 
@@ -25,10 +27,12 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
 
     public void setOnItemClickListener(OnItemClickListener listener) {
         this.listener = listener;
+        Log.d(TAG, "OnItemClickListener set.");
     }
 
     public void setUsers(List<Profile> users) {
         this.users = users;
+        Log.d(TAG, "Users set. Count: " + users.size());
         notifyDataSetChanged();
     }
 
@@ -43,11 +47,17 @@ public class UsersAdapter extends RecyclerView.Adapter<UsersAdapter.UserViewHold
     @Override
     public void onBindViewHolder(@NonNull UserViewHolder holder, int position) {
         Profile currentUser = users.get(position);
+        Log.d(TAG, "Binding view holder for user: " + currentUser.username);
+
         holder.textViewUsername.setText(currentUser.username);
 
         holder.itemView.setOnClickListener(v -> {
+            Log.d(TAG, "Item clicked: " + currentUser.username);
             if (listener != null) {
+                Log.d(TAG, "Listener is not null. Calling onItemClick.");
                 listener.onItemClick(currentUser);
+            } else {
+                Log.e(TAG, "Listener is null. Cannot handle click.");
             }
         });
     }

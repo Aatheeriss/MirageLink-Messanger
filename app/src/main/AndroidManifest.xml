@@ -43,20 +43,17 @@
 
         <activity
             android:name=".ui.UsersActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            android:exported="false"> <!-- Removed explicit theme -->
         </activity>
 
         <activity
             android:name=".ui.ChatActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            android:exported="false"> <!-- Removed explicit theme -->
         </activity>
 
         <activity
             android:name=".ui.ProfileSettingsActivity"
-            android:exported="false"
-            android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+            android:exported="false"> <!-- Removed explicit theme -->
         </activity>
     </application>
 

@@ -1,16 +1,38 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Base application theme. -->
-    <style name="Theme.MirageLinkMessager" parent="Theme.MaterialComponents.DayNight.DarkActionBar">
-        <!-- Primary brand color. -->
+    <style name="Theme.MirageLinkMessager" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Primary brand color (Material 3). -->
         <item name="colorPrimary">@color/light_blue_500</item>
-        <item name="colorPrimaryVariant">@color/light_blue_700</item>
         <item name="colorOnPrimary">@color/white</item>
-        <!-- Secondary brand color. -->
+        <item name="colorPrimaryContainer">@color/light_blue_200</item>
+        <item name="colorOnPrimaryContainer">@color/black</item>
+        
+        <!-- Secondary brand color (Material 3). -->
         <item name="colorSecondary">@color/light_blue_A200</item>
-        <item name="colorSecondaryVariant">@color/light_blue_A700</item>
         <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
-        <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>
+        <item name="colorSecondaryContainer">@color/light_blue_100</item>
+        <item name="colorOnSecondaryContainer">@color/black</item>
+
+        <!-- Tertiary brand color (Material 3 - optional, but good for a complete palette). -->
+        <item name="colorTertiary">@color/light_blue_A700</item>
+        <item name="colorOnTertiary">@color/white</item>
+        <item name="colorTertiaryContainer">@color/light_blue_200</item>
+        <item name="colorOnTertiaryContainer">@color/black</item>
+
+        <!-- Surface colors (Material 3) -->
+        <item name="colorSurface">@color/white</item>
+        <item name="colorOnSurface">@color/black</item>
+        <item name="colorSurfaceVariant">@color/light_blue_50</item>
+        <item name="colorOnSurfaceVariant">@color/black</item>
+
+        <!-- Error colors (Material 3) -->
+        <item name="colorError">#B00020</item>
+        <item name="colorOnError">@color/white</item>
+
+        <!-- Status bar and navigation bar colors. -->
+        <item name="android:statusBarColor">?attr/colorPrimary</item>
+        <item name="android:navigationBarColor">?attr/colorSurface</item>
+
         <!-- Customize your theme here. -->
     </style>
 </resources>

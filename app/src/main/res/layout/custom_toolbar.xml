@@ -15,6 +15,15 @@
         android:gravity="center_vertical">
 
         <ImageView
+            android:id="@+id/imageViewToolbarLogo"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@mipmap/ic_launcher"
+            android:contentDescription="@string/app_name"
+            android:layout_marginEnd="16dp"
+            android:visibility="gone"/> <!-- Initially hidden, controlled by activities -->
+
+        <ImageView
             android:id="@+id/buttonProfileSettings"
             android:layout_width="40dp"
             android:layout_height="40dp"

@@ -16,4 +16,7 @@
     <color name="light_blue_700">#0288D1</color>
     <color name="light_blue_A200">#40C4FF</color>
     <color name="light_blue_A700">#00B0FF</color>
+
+    <!-- Material 3 Dark Surface Color -->
+    <color name="dark_surface_color">#121212</color>
 </resources>
