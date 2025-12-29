@@ -7,6 +7,7 @@ public class TokenStorage {
     private static final String PREFS = "auth_prefs";
     private static final String KEY_ACCESS = "access_token";
     private static final String KEY_REFRESH = "refresh_token";
+    private static final String KEY_USER_ID = "user_id";
 
     private final SharedPreferences sp;
 
@@ -14,15 +15,17 @@ public class TokenStorage {
         sp = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
-    public void saveTokens(String accessToken, String refreshToken) {
+    public void saveTokens(String accessToken, String refreshToken, String userId) {
         sp.edit()
                 .putString(KEY_ACCESS, accessToken)
                 .putString(KEY_REFRESH, refreshToken)
+                .putString(KEY_USER_ID, userId)
                 .apply();
     }
 
     public String getAccessToken() { return sp.getString(KEY_ACCESS, null); }
     public String getRefreshToken() { return sp.getString(KEY_REFRESH, null); }
+    public String getUserId() { return sp.getString(KEY_USER_ID, null); }
 
     public void clear() {
         sp.edit().clear().apply();

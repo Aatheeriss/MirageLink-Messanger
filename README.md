@@ -1,4 +1,4 @@
-# MirageLink Messanger
+# MirageLink Messenger
 
 This is a simple Android messenger application built with **Supabase** as a backend.
 The project demonstrates how to create a real-time mobile chat application using

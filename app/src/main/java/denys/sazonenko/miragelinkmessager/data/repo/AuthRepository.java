@@ -13,7 +13,7 @@ public class AuthRepository {
     private final TokenStorage tokenStorage;
 
     public interface CallbackResult {
-        void onSuccess();
+        void onSuccess(String userId);
         void onError(String message);
     }
 
@@ -31,10 +31,11 @@ public class AuthRepository {
                             return;
                         }
                         AuthModels.AuthResponse body = r.body();
-                        if (body.accessToken != null) {
-                            tokenStorage.saveTokens(body.accessToken, body.refreshToken);
+                        String userId = (body.user != null) ? body.user.id : null;
+                        if (body.accessToken != null && userId != null) {
+                            tokenStorage.saveTokens(body.accessToken, body.refreshToken, userId);
                         }
-                        cb.onSuccess();
+                        cb.onSuccess(userId);
                     }
                     @Override public void onFailure(Call<AuthModels.AuthResponse> call, Throwable t) {
                         cb.onError(t.getMessage());
@@ -51,8 +52,11 @@ public class AuthRepository {
                             return;
                         }
                         AuthModels.AuthResponse body = r.body();
-                        tokenStorage.saveTokens(body.accessToken, body.refreshToken);
-                        cb.onSuccess();
+                        String userId = (body.user != null) ? body.user.id : null;
+                        if (userId != null) {
+                            tokenStorage.saveTokens(body.accessToken, body.refreshToken, userId);
+                        }
+                        cb.onSuccess(userId);
                     }
                     @Override public void onFailure(Call<AuthModels.AuthResponse> call, Throwable t) {
                         cb.onError(t.getMessage());

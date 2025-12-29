@@ -51,7 +51,7 @@ public class LoginActivity extends AppCompatActivity {
 
             authRepository.login(email, password, new AuthRepository.CallbackResult() {
                 @Override
-                public void onSuccess() {
+                public void onSuccess(String userId) { // Corrected method signature
                     runOnUiThread(() -> {
                         Toast.makeText(LoginActivity.this, "Login successful", Toast.LENGTH_SHORT).show();
                         startActivity(new Intent(LoginActivity.this, UsersActivity.class));
