@@ -3,6 +3,10 @@ plugins {
 }
 
 android {
+    buildFeatures {
+        buildConfig true
+    }
+
     namespace 'denys.sazonenko.miragelinkmessager'
     compileSdk {
         version = release(36)
@@ -16,6 +20,13 @@ android {
         versionName "1.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        def supabaseUrl = providers.gradleProperty("SUPABASE_URL").orElse("").get()
+        def supabaseAnonKey = providers.gradleProperty("SUPABASE_ANON_KEY").orElse("").get()
+
+        buildConfigField "String", "SUPABASE_URL", "\"${supabaseUrl}\""
+        buildConfigField "String", "SUPABASE_ANON_KEY", "\"${supabaseAnonKey}\""
+
+
     }
 
     buildTypes {
@@ -33,6 +44,10 @@ android {
 dependencies {
     implementation libs.appcompat
     implementation libs.material
+    implementation libs.retrofit
+    implementation libs.converter.gson
+    implementation libs.okhttp
+    implementation libs.logging.interceptor
     testImplementation libs.junit
     androidTestImplementation libs.ext.junit
     androidTestImplementation libs.espresso.core

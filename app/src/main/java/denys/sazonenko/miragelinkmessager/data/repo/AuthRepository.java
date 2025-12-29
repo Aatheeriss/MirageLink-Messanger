@@ -1,0 +1,66 @@
+package denys.sazonenko.miragelinkmessager.data.repo;
+
+import denys.sazonenko.miragelinkmessager.data.supabase.TokenStorage;
+import denys.sazonenko.miragelinkmessager.data.supabase.api.AuthApi;
+import denys.sazonenko.miragelinkmessager.data.supabase.dto.AuthModels;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
+
+public class AuthRepository {
+    private final AuthApi authApi;
+    private final TokenStorage tokenStorage;
+
+    public interface CallbackResult {
+        void onSuccess();
+        void onError(String message);
+    }
+
+    public AuthRepository(AuthApi authApi, TokenStorage tokenStorage) {
+        this.authApi = authApi;
+        this.tokenStorage = tokenStorage;
+    }
+
+    public void register(String email, String password, CallbackResult cb) {
+        authApi.signUp(new AuthModels.SignUpRequest(email, password))
+                .enqueue(new Callback<AuthModels.AuthResponse>() {
+                    @Override public void onResponse(Call<AuthModels.AuthResponse> call, Response<AuthModels.AuthResponse> r) {
+                        if (!r.isSuccessful() || r.body() == null) {
+                            cb.onError("Sign up failed: HTTP " + r.code());
+                            return;
+                        }
+                        AuthModels.AuthResponse body = r.body();
+                        if (body.accessToken != null) {
+                            tokenStorage.saveTokens(body.accessToken, body.refreshToken);
+                        }
+                        cb.onSuccess();
+                    }
+                    @Override public void onFailure(Call<AuthModels.AuthResponse> call, Throwable t) {
+                        cb.onError(t.getMessage());
+                    }
+                });
+    }
+
+    public void login(String email, String password, CallbackResult cb) {
+        authApi.login("password", new AuthModels.LoginRequest(email, password))
+                .enqueue(new Callback<AuthModels.AuthResponse>() {
+                    @Override public void onResponse(Call<AuthModels.AuthResponse> call, Response<AuthModels.AuthResponse> r) {
+                        if (!r.isSuccessful() || r.body() == null) {
+                            cb.onError("Login failed: HTTP " + r.code());
+                            return;
+                        }
+                        AuthModels.AuthResponse body = r.body();
+                        tokenStorage.saveTokens(body.accessToken, body.refreshToken);
+                        cb.onSuccess();
+                    }
+                    @Override public void onFailure(Call<AuthModels.AuthResponse> call, Throwable t) {
+                        cb.onError(t.getMessage());
+                    }
+                });
+    }
+
+    public void logout() {
+        tokenStorage.clear();
+    }
+}
