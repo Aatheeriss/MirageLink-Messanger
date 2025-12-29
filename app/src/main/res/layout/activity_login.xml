@@ -34,4 +34,34 @@
         android:layout_height="wrap_content"
         android:text="Login"/>
 
+    <TextView
+        android:id="@+id/textViewRegister"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Don't have an account? Register here."
+        android:textColor="@color/light_blue_500"
+        android:textStyle="bold"
+        android:padding="8dp"
+        android:clickable="true"
+        android:focusable="true"/>
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginBottom="16dp"
+        android:text="OR"/>
+
+    <Button
+        android:id="@+id/buttonSignInWithGoogle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Sign in with Google"
+        android:drawableStart="@drawable/ic_google_logo"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:drawablePadding="8dp"
+        android:backgroundTint="@android:color/white"
+        android:textColor="@android:color/black"/>
+
 </LinearLayout>

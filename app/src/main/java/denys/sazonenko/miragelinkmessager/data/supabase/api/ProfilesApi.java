@@ -20,7 +20,13 @@ public interface ProfilesApi {
 
     @GET("rest/v1/profiles")
     Call<List<Profile>> getProfile(
-            @Query("id") String profileIdFilter, // Filter by ID (e.g., "eq.<UUID>")
+            @Query("id") String profileIdFilter,
+            @Query("select") String select
+    );
+
+    @GET("rest/v1/profiles")
+    Call<List<Profile>> checkUsernameExists(
+            @Query("username") String usernameFilter,
             @Query("select") String select
     );
 
@@ -37,7 +43,7 @@ public interface ProfilesApi {
     @Headers("Content-Type: application/json")
     @PATCH("rest/v1/profiles")
     Call<List<Profile>> updateProfile(
-            @Query("id") String profileIdFilter, // e.g., "eq.<UUID>"
+            @Query("id") String profileIdFilter,
             @Body UpdateProfileRequest request
     );
 }

@@ -47,6 +47,11 @@ public class ProfileRepository {
         void onError(String message);
     }
 
+    public interface UsernameCheckCallback {
+        void onResult(boolean exists);
+        void onError(String message);
+    }
+
     public ProfileRepository(ProfilesApi profilesApi, StorageApi storageApi, String currentUserId) {
         this.profilesApi = profilesApi;
         this.storageApi = storageApi;
@@ -177,7 +182,7 @@ public class ProfileRepository {
             try {
                 if (inputStream != null) inputStream.close();
                 if (outputStream != null) outputStream.close();
-                if (file != null) file.delete(); // Clean up temporary file
+                if (file != null) file.delete();
             } catch (Exception e) {
                 Log.e(TAG, "Error closing streams or deleting temp file: " + e.getMessage(), e);
             }
@@ -211,6 +216,28 @@ public class ProfileRepository {
                     public void onFailure(Call<List<Profile>> call, Throwable t) {
                         Log.e(TAG, "Error updating profile: " + t.getMessage(), t);
                         cb.onError("Error updating profile: " + t.getMessage());
+                    }
+                });
+    }
+
+    public void checkUsernameAvailability(String username, UsernameCheckCallback cb) {
+        profilesApi.checkUsernameExists("eq." + username, "id")
+                .enqueue(new Callback<List<Profile>>() {
+                    @Override
+                    public void onResponse(Call<List<Profile>> call, Response<List<Profile>> response) {
+                        if (response.isSuccessful() && response.body() != null) {
+                            boolean exists = !response.body().isEmpty();
+                            cb.onResult(exists);
+                        } else {
+                            Log.e(TAG, "Failed to check username availability: HTTP " + response.code());
+                            cb.onError("Failed to check username availability: HTTP " + response.code());
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(Call<List<Profile>> call, Throwable t) {
+                        Log.e(TAG, "Error checking username availability: " + t.getMessage(), t);
+                        cb.onError(t.getMessage());
                     }
                 });
     }
